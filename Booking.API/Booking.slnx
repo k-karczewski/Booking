@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="../Booking.Application/Booking.Application.csproj" />
+  <Project Path="../Booking.Domain.Test/Booking.Domain.Test.csproj" Id="02d2feae-74e2-4812-81d1-83fd3cefce20" />
+  <Project Path="../Booking.Domain/Booking.Domain.csproj" />
+  <Project Path="../Booking.Infrastructure/Booking.Infrastructure.csproj" />
   <Project Path="Booking.API.csproj" />
 </Solution>
