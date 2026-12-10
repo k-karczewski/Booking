@@ -9,7 +9,7 @@ env:
 
 defaults:
   run:
-    working-directory: Booking.API/
+    working-directory: ./Booking.API
 
 jobs:
   build:
