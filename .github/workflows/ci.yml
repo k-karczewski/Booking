@@ -1,0 +1,39 @@
+name: build-and-test
+
+on:
+  pull_request:
+    branches: [master]
+
+env:
+  DOTNET_VERSION: "10.0.x" # The .NET SDK version to use
+  SOLUTION_NAME: "Booking.slnx"
+
+defaults:
+  run:
+    working-directory: Booking.API
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy code
+        uses: actions/checkout@v7
+      - name: Setup .NET environment
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Build
+        run: dotnet build ${{ env.SOLUTION_NAME }}
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy code
+        uses: actions/checkout@v7
+      - name: Setup .NET environment
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Test
+        run: dotnet test ${{ env.SOLUTION_NAME }}
