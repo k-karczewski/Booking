@@ -6,6 +6,7 @@ on:
 
 env:
   DOTNET_VERSION: "10.0.x" # The .NET SDK version to use
+  SOLUTION_NAME: "Booking.slnx"
 
 defaults:
   run:
@@ -22,7 +23,7 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Build
-        run: dotnet build
+        run: dotnet build ${{ env.SOLUTION_NAME }}
 
   test:
     needs: build
@@ -35,4 +36,4 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Test
-        run: dotnet test
+        run: dotnet test ${{ env.SOLUTION_NAME }}
