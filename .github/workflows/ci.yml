@@ -1,20 +1,20 @@
 name: build-and-test
 
-on: 
+on:
   pull_request:
     branches: [master]
 
 env:
-  DOTNET_VERSION: '10.0.x' # The .NET SDK version to use
+  DOTNET_VERSION: "10.0.x" # The .NET SDK version to use
 
 defaults:
   run:
-    working-directory: ./Booking.API
+    working-directory: Booking.API
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps: 
+    steps:
       - name: Copy code
         uses: actions/checkout@v7
       - name: Setup .NET environment
@@ -27,7 +27,7 @@ jobs:
   test:
     needs: build
     runs-on: ubuntu-latest
-    steps: 
+    steps:
       - name: Copy code
         uses: actions/checkout@v7
       - name: Setup .NET environment
