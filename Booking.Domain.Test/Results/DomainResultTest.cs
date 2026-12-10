@@ -62,7 +62,7 @@ namespace Booking.Domain.Test.Results
         {
             var result = DomainResult<string>.SuccessResult("12345");
             Assert.True(result.Success);
-            Assert.Equal("123456", result.Data);
+            Assert.Equal("12345", result.Data);
             Assert.Empty(result.Errors);
         }
 
