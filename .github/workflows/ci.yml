@@ -7,6 +7,10 @@ on:
 env:
   DOTNET_VERSION: '10.0.x' # The .NET SDK version to use
 
+defaults:
+  run:
+    working-directory: Booking.API/
+
 jobs:
   build:
     runs-on: ubuntu-latest
