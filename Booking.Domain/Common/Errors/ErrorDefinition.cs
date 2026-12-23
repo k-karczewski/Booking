@@ -5,10 +5,12 @@
         public string Code { get; }
         public string Message { get; }
 
-        public ErrorDefinition(string code, string message)
+        private ErrorDefinition(string code, string message)
         {
             Code = code;
             Message = message;
         }
+
+        public static ErrorDefinition Create(string code, string message) => new ErrorDefinition(code, message);
     }
 }
