@@ -1,7 +1,7 @@
 ﻿using Booking.Domain.Common.Errors;
 using Booking.Domain.Results;
 
-namespace Booking.Domain.Resource
+namespace Booking.Domain.Resources.TimeSlots
 {
     public record TimeSlot
     {
@@ -21,14 +21,17 @@ namespace Booking.Domain.Resource
             End = end;
         }
 
-        public bool OverlapsWith(TimeSlot slot)
+        public bool OverlapsWith(TimeSlot slot, TimeSpan minimumTimeBetweenReservations)
         {
-            return Start < slot.End && End > slot.Start;
+            return Start < slot.End + minimumTimeBetweenReservations && End > slot.Start - minimumTimeBetweenReservations;
         }
 
         public static DomainResult<TimeSlot> Create(DateTimeOffset start, DateTimeOffset end)
         {
             List<ErrorDefinition> errors = [];
+
+            start = start.ToUniversalTime();
+            end = end.ToUniversalTime();
 
             if(start >= end)
             {

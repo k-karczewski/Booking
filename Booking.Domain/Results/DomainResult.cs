@@ -1,5 +1,4 @@
 ﻿using Booking.Domain.Common.Errors;
-using Booking.Domain.Common.Exceptions;
 
 namespace Booking.Domain.Results
 {
@@ -19,10 +18,17 @@ namespace Booking.Domain.Results
             return new DomainResult(true, []);
         }
 
+        public static DomainResult FailedResult(ErrorDefinition error)
+        {
+            ArgumentNullException.ThrowIfNull(error);
+
+            return new DomainResult(false, new List<ErrorDefinition> { error });
+        }
+
         public static DomainResult FailedResult(List<ErrorDefinition> errors)
         {
             if (errors is null || errors.Count == 0)
-                throw new DomainResultException(DomainErrors.Result.FailedResultCreatedWithoutErrors);
+                throw new ArgumentNullException(nameof(errors));
 
             return new DomainResult(false, errors);
         }
@@ -30,7 +36,7 @@ namespace Booking.Domain.Results
 
     public sealed class DomainResult<T>
     {
-        private DomainResult _innerResult;
+        private readonly DomainResult _innerResult;
 
         public bool Success => _innerResult.Success;
         public IReadOnlyList<ErrorDefinition> Errors => _innerResult.Errors;
@@ -40,7 +46,7 @@ namespace Booking.Domain.Results
             get
             {
                 if (!Success)
-                    throw new DomainResultException(DomainErrors.Result.DataAccessedFromFailedResult);
+                    throw new InvalidOperationException(DomainErrors.Result.DataAccessedFromFailedResult.Message);
 
                 return field;
             }
@@ -60,10 +66,16 @@ namespace Booking.Domain.Results
 
         public static DomainResult<T> SuccessResult(T data)
         {
-            if(data is null)
-                throw new DomainResultException(DomainErrors.Result.PassedNullToSuccessResult);
+            ArgumentNullException.ThrowIfNull(data, DomainErrors.Result.PassedNullToSuccessResult.Message);
 
             return new DomainResult<T>(DomainResult.SuccessResult(), data);
+        }
+
+        public static DomainResult<T> FailedResult(ErrorDefinition error)
+        {
+            ArgumentNullException.ThrowIfNull(error, DomainErrors.Result.FailedResultCreatedWithoutErrors.Message);
+
+            return new DomainResult<T>(DomainResult.FailedResult(error));
         }
 
         public static DomainResult<T> FailedResult(List<ErrorDefinition> errors)

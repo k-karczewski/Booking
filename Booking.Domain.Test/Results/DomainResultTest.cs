@@ -1,12 +1,12 @@
 ﻿using Booking.Domain.Common.Errors;
-using Booking.Domain.Common.Exceptions;
+using Booking.Domain.Resources.Reservations;
 using Booking.Domain.Results;
 
 namespace Booking.Domain.Test.Results
 {
     public class DomainResultTest
     {
-        private static ErrorDefinition TestError = new ErrorDefinition("test-0001", "Incorrect");
+        private static ErrorDefinition TestError = ErrorDefinition.Create("Test.TestError", "Incorrect");
 
         [Fact]
         public void DomainResultCreation_SuccessResultGuid_CorrectCreation()
@@ -30,19 +30,19 @@ namespace Booking.Domain.Test.Results
         {
             var result = DomainResult<Guid>.FailedResult(new List<ErrorDefinition>() { TestError });
             Assert.False(result.Success);
-            Assert.Throws<DomainResultException>(() => result.Data);
+            Assert.Throws<InvalidOperationException>(() => result.Data);
         }
 
         [Fact]
         public void DomainResultCreation_FailedResultGuid_ThrowsEmptyErrorListOrNullException()
         {
-            Assert.Throws<DomainResultException>(() => DomainResult<Guid>.FailedResult(new List<ErrorDefinition>()));
+            Assert.Throws<ArgumentNullException>(() => DomainResult<Guid>.FailedResult(new List<ErrorDefinition>()));
         }
 
         [Fact]
         public void DomainResultCreation_FailedResultGuid_ErrorListIsNull_ThrowsEmptyErrorListOrNullException()
         {
-            Assert.Throws<DomainResultException>(() => DomainResult<Guid>.FailedResult(null!));
+            Assert.Throws<ArgumentNullException>(() => DomainResult<Guid>.FailedResult(errors: null!));
         }
 
         [Fact]
@@ -51,7 +51,7 @@ namespace Booking.Domain.Test.Results
             var errorList = new List<ErrorDefinition>() { TestError };
             var result = DomainResult<Guid>.FailedResult(errorList);
             Assert.False(result.Success);
-            Assert.Throws<DomainResultException>(() => result.Data);
+            Assert.Throws<InvalidOperationException>(() => result.Data);
 
             errorList.Add(TestError);
             Assert.Single(result.Errors);
@@ -71,13 +71,13 @@ namespace Booking.Domain.Test.Results
         {
             var result = DomainResult<string>.FailedResult(new List<ErrorDefinition>() { TestError });
             Assert.False(result.Success);
-            Assert.Throws<DomainResultException>(() => result.Data);
+            Assert.Throws<InvalidOperationException>(() => result.Data);
         }
 
         [Fact]
         public void DomainResultCreation_SuccessResult_DataIsNull_ThrowsException()
         {
-            Assert.Throws<DomainResultException>(() => DomainResult<string>.SuccessResult(null!));
+            Assert.Throws<ArgumentNullException>(() => DomainResult<string>.SuccessResult(null!));
         }
 
         [Fact]
@@ -98,13 +98,13 @@ namespace Booking.Domain.Test.Results
         [Fact]
         public void DomainResultCreation_FailedResult_ErrorListIsNull_ThrowsException()
         {
-            Assert.Throws<DomainResultException>(() => DomainResult.FailedResult(null!));
+            Assert.Throws<ArgumentNullException>(() => DomainResult.FailedResult(errors: null!));
         }
 
         [Fact]
         public void DomainResultCreation_FailedResult_ErrorListIsEmpty_ThrowsException()
         {
-            Assert.Throws<DomainResultException>(() => DomainResult.FailedResult([]));
+            Assert.Throws<ArgumentNullException>(() => DomainResult.FailedResult([]));
         }
     }
 }
